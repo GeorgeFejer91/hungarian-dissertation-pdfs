@@ -2,7 +2,7 @@ import { measureLineStats, measureNaturalWidth, prepareWithSegments } from './pr
 
 await document.fonts.ready;
 
-const labels = document.querySelectorAll('main a span');
+const labels = document.querySelectorAll('[data-measure]');
 const cache = new WeakMap();
 
 function measure(label) {

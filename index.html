@@ -31,37 +31,51 @@
       min-block-size: 100svh;
       place-items: center;
       margin: 0;
-      padding: clamp(1rem, 5vw, 3rem);
+      padding: clamp(1rem, 4vw, 2.5rem);
       color: var(--ink);
       background: var(--background);
-      font: 1.0625rem/1.5 system-ui, sans-serif;
+      font: 1rem/1.5 Arial, sans-serif;
     }
 
-    main { inline-size: min(100%, 58rem); }
+    main { inline-size: min(100%, 52rem); }
 
-    ul {
+    h1 { margin: 0 0 1.375rem; font-size: clamp(1.625rem, 4vw, 2.125rem); line-height: 1.2; }
+    h2 { margin: 0; font-size: 1.25rem; line-height: 1.25; }
+    h3 { margin: 0; font-size: 1.125rem; line-height: 1.25; }
+    p { margin: 0.125rem 0 0; }
+
+    .languages {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-      gap: clamp(1rem, 4vw, 1.5rem);
-      margin: 0;
-      padding: 0;
-      list-style: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1rem, 4vw, 2rem);
     }
 
-    a {
+    .language {
       display: grid;
-      gap: 0.875rem;
-      padding: 0.875rem;
+      grid-template-rows: auto 1fr 1fr;
+      gap: 0.75rem;
+      min-inline-size: 0;
+    }
+
+    .edition {
+      display: grid;
+      grid-template-columns: clamp(2.75rem, 16vw, 5rem) minmax(0, 1fr);
+      grid-template-rows: 1fr auto;
+      column-gap: 0.875rem;
+      min-inline-size: 0;
+      padding: 0.75rem;
       border: 1px solid var(--border);
       border-radius: 0.5rem;
-      color: inherit;
       background: var(--card);
-      text-align: center;
-      text-decoration: none;
     }
 
-    a:hover, a:focus-visible { border-color: var(--accent); }
-    a:hover span, a:focus-visible span { text-decoration: underline; }
+    .cover { display: block; grid-row: 1 / -1; align-self: start; }
+    .format { min-inline-size: 0; }
+    .format p { font-size: 0.875rem; line-height: 1.4; }
+
+    a { color: inherit; text-underline-offset: 0.2em; }
+    .edition:hover, .edition:focus-within { border-color: var(--accent); }
+    .action { grid-column: 2; padding-block: 0.375rem 0; }
     a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
     img {
@@ -71,38 +85,72 @@
       border-radius: 0.125rem;
     }
 
-    a span {
-      min-inline-size: 0;
-      font: 600 1em/1.5 Arial, sans-serif;
-      overflow-wrap: break-word;
-    }
+    [data-measure] { min-inline-size: 0; overflow-wrap: break-word; }
+    [data-measure][data-label-fit="single-line"] { white-space: nowrap; }
 
-    a span[data-label-fit="single-line"] { white-space: nowrap; }
+    @media (max-width: 32rem) {
+      .languages { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
   <script type="module" src="measure-labels.js"></script>
 </head>
 <body>
   <main>
-    <ul role="list">
-      <li>
-        <a href="read.html?edition=hu" lang="hu" hreflang="hu">
-          <img src="hungarian-cover.webp" width="720" height="1077" alt="">
-          <span>Magyar PDF</span>
-        </a>
-      </li>
-      <li>
-        <a href="read.html?edition=en" hreflang="en">
-          <img src="english-cover.webp" width="720" height="1077" alt="">
-          <span>English PDF</span>
-        </a>
-      </li>
-      <li>
-        <a href="english-kindle.epub" download hreflang="en">
-          <img src="english-cover.webp" width="720" height="1077" alt="">
-          <span>Download Kindle EPUB</span>
-        </a>
-      </li>
-    </ul>
+    <h1 data-measure>Fejér Arthur · 1969</h1>
+    <div class="languages">
+      <section class="language" lang="hu" aria-labelledby="magyar">
+        <header>
+          <h2 id="magyar" data-measure>Magyar</h2>
+          <p data-measure>Eredeti értekezés</p>
+        </header>
+        <article class="edition">
+          <a class="cover" href="read.html?edition=hu" hreflang="hu" aria-label="A magyar PDF olvasása">
+            <img src="hungarian-cover.webp" width="720" height="1077" alt="">
+          </a>
+          <div class="format">
+            <h3 data-measure>PDF</h3>
+            <p data-measure>Az eredeti oldalkép</p>
+          </div>
+          <a class="action" href="Arthur-Fejer-1969-A-szorongas-merese-Hungarian.pdf" download data-measure>PDF letöltése</a>
+        </article>
+        <article class="edition">
+          <a class="cover" href="Arthur-Fejer-1969-A-szorongas-merese-Hungarian.epub" download aria-label="A magyar EPUB letöltése">
+            <img src="hungarian-cover.webp" width="720" height="1077" alt="">
+          </a>
+          <div class="format">
+            <h3 data-measure>EPUB</h3>
+            <p data-measure>Állítható betűméret</p>
+          </div>
+          <a class="action" href="Arthur-Fejer-1969-A-szorongas-merese-Hungarian.epub" download data-measure>EPUB letöltése</a>
+        </article>
+      </section>
+      <section class="language" lang="en" aria-labelledby="english">
+        <header>
+          <h2 id="english" data-measure>English</h2>
+          <p data-measure>English translation</p>
+        </header>
+        <article class="edition">
+          <a class="cover" href="read.html?edition=en" hreflang="en" aria-label="Read the English PDF">
+            <img src="english-cover.webp" width="720" height="1077" alt="">
+          </a>
+          <div class="format">
+            <h3 data-measure>PDF</h3>
+            <p data-measure>Original page layout</p>
+          </div>
+          <a class="action" href="Arthur-Fejer-1969-Measuring-Anxiety-English.pdf" download data-measure>Download PDF</a>
+        </article>
+        <article class="edition">
+          <a class="cover" href="Arthur-Fejer-1969-Measuring-Anxiety-English.epub" download aria-label="Download the English EPUB">
+            <img src="english-cover.webp" width="720" height="1077" alt="">
+          </a>
+          <div class="format">
+            <h3 data-measure>EPUB</h3>
+            <p data-measure>Adjustable text · Kindle</p>
+          </div>
+          <a class="action" href="Arthur-Fejer-1969-Measuring-Anxiety-English.epub" download data-measure>Download EPUB</a>
+        </article>
+      </section>
+    </div>
   </main>
 </body>
 </html>

@@ -141,15 +141,17 @@
           <li><a href="hungarian.pdf#page=107" data-page="107">VI. Studies on anxiety</a></li>
         </ul>
       </details>
-      <a id="open-pdf" href="hungarian.pdf">Open PDF</a>
+      <a id="open-pdf" href="Arthur-Fejer-1969-A-szorongas-merese-Hungarian.pdf">Open PDF</a>
     </nav>
   </header>
   <iframe id="document" title="Dissertation PDF"></iframe>
-  <noscript><a href="hungarian.pdf" lang="hu">Magyar PDF</a> · <a href="english.pdf">English PDF</a></noscript>
+  <noscript><a href="Arthur-Fejer-1969-A-szorongas-merese-Hungarian.pdf" lang="hu">Magyar PDF</a> · <a href="Arthur-Fejer-1969-Measuring-Anxiety-English.pdf">English PDF</a></noscript>
   <script>
     const params = new URLSearchParams(location.search);
     const edition = params.get('edition') === 'en' ? 'en' : 'hu';
-    const pdf = edition === 'en' ? 'english.pdf' : 'hungarian.pdf';
+    const pdf = edition === 'en'
+      ? 'Arthur-Fejer-1969-Measuring-Anxiety-English.pdf'
+      : 'Arthur-Fejer-1969-A-szorongas-merese-Hungarian.pdf';
     const chapters = document.querySelectorAll('[data-page]');
     const page = [...chapters].find(link => link.dataset.page === params.get('page'))?.dataset.page ?? '1';
     const destination = pdf + '#page=' + page;
