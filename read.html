@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dissertation reader</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #f5f2eb;
+      --bar: #fffdf8;
+      --ink: #282219;
+      --border: #c9c0af;
+      --accent: #755320;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #211f1b;
+        --bar: #2b2822;
+        --ink: #f2ece1;
+        --border: #655b4c;
+        --accent: #e6bf77;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      display: grid;
+      block-size: 100svh;
+      grid-template-rows: auto minmax(12rem, 1fr);
+      margin: 0;
+      color: var(--ink);
+      background: var(--background);
+      font: 1rem/1.5 system-ui, sans-serif;
+    }
+
+    header {
+      position: relative;
+      z-index: 1;
+      border-block-end: 1px solid var(--border);
+      background: var(--bar);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1rem;
+      max-inline-size: 82rem;
+      margin-inline: auto;
+      padding: 0.625rem max(0.75rem, env(safe-area-inset-left));
+    }
+
+    a {
+      color: inherit;
+      font: inherit;
+    }
+
+    a { text-underline-offset: 0.2em; }
+
+    .editions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      padding: 0.125rem;
+      border: 1px solid var(--border);
+      border-radius: 0.375rem;
+    }
+
+    .editions a {
+      padding: 0.25rem 0.625rem;
+      border-radius: 0.25rem;
+      text-decoration: none;
+    }
+
+    .editions a[aria-current] {
+      background: var(--background);
+      font-weight: 650;
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 0.25rem 0.5rem;
+    }
+
+    .chapters {
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline: 0;
+      inline-size: min(calc(100% - 1.5rem), 24rem);
+      max-block-size: 55svh;
+      overflow: auto;
+      margin: 0.25rem auto 0;
+      padding: 0.25rem;
+      border: 1px solid var(--border);
+      border-radius: 0.375rem;
+      list-style: none;
+      background: var(--bar);
+    }
+
+    .chapters a {
+      display: block;
+      padding: 0.375rem 0.625rem;
+      overflow-wrap: break-word;
+    }
+
+    .chapters a[aria-current] {
+      background: var(--background);
+      font-weight: 650;
+    }
+
+    a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    iframe { display: block; inline-size: 100%; block-size: 100%; border: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="PDF navigation">
+      <a href="./">Covers</a>
+      <div class="editions" role="group" aria-label="Edition">
+        <a href="?edition=hu" data-edition="hu" lang="hu">Magyar</a>
+        <a href="?edition=en" data-edition="en">English</a>
+      </div>
+      <details>
+        <summary>Chapters</summary>
+        <ul class="chapters" role="list">
+          <li><a href="hungarian.pdf#page=1" data-page="1">Cover</a></li>
+          <li><a href="hungarian.pdf#page=3" data-page="3">I. Measuring anxiety</a></li>
+          <li><a href="hungarian.pdf#page=19" data-page="19">II. History of anxiety research</a></li>
+          <li><a href="hungarian.pdf#page=58" data-page="58">III. Physiological responses</a></li>
+          <li><a href="hungarian.pdf#page=74" data-page="74">IV. Catecholamines</a></li>
+          <li><a href="hungarian.pdf#page=94" data-page="94">V. The Achilles tendon reflex</a></li>
+          <li><a href="hungarian.pdf#page=107" data-page="107">VI. Studies on anxiety</a></li>
+        </ul>
+      </details>
+      <a id="open-pdf" href="hungarian.pdf">Open PDF</a>
+    </nav>
+  </header>
+  <iframe id="document" title="Dissertation PDF"></iframe>
+  <noscript><a href="hungarian.pdf" lang="hu">Magyar PDF</a> · <a href="english.pdf">English PDF</a></noscript>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const edition = params.get('edition') === 'en' ? 'en' : 'hu';
+    const pdf = edition === 'en' ? 'english.pdf' : 'hungarian.pdf';
+    const chapters = document.querySelectorAll('[data-page]');
+    const page = [...chapters].find(link => link.dataset.page === params.get('page'))?.dataset.page ?? '1';
+    const destination = pdf + '#page=' + page;
+
+    function readingUrl(language, section) {
+      return '?edition=' + language + (section === '1' ? '' : '&page=' + section);
+    }
+
+    for (const link of document.querySelectorAll('[data-edition]')) {
+      const language = link.dataset.edition;
+      link.href = readingUrl(language, page);
+      if (language === edition) link.setAttribute('aria-current', 'page');
+    }
+
+    for (const link of chapters) {
+      const section = link.dataset.page;
+      link.href = readingUrl(edition, section);
+      if (section === page) link.setAttribute('aria-current', 'location');
+    }
+
+    const openPdf = document.querySelector('#open-pdf');
+    openPdf.href = destination;
+    openPdf.hreflang = edition;
+    const viewer = document.querySelector('#document');
+    viewer.title = edition === 'en' ? 'English dissertation PDF' : 'Hungarian dissertation PDF';
+    viewer.src = destination;
+
+    const menu = document.querySelector('details');
+    menu.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+  </script>
+</body>
+</html>

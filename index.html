@@ -5,18 +5,90 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dissertation PDFs</title>
   <style>
-    html { color-scheme: light dark; }
-    body { font: 1.125rem/1.5 system-ui, sans-serif; margin: 1.5rem; }
-    ul { list-style: none; padding: 0; }
-    li + li { margin-block-start: 0.75rem; }
-    a { display: inline-block; padding-block: 0.25rem; }
+    :root {
+      color-scheme: light dark;
+      --background: #f5f2eb;
+      --card: #fffdf8;
+      --ink: #282219;
+      --border: #c9c0af;
+      --accent: #755320;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #211f1b;
+        --card: #2b2822;
+        --ink: #f2ece1;
+        --border: #655b4c;
+        --accent: #e6bf77;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      display: grid;
+      min-block-size: 100svh;
+      place-items: center;
+      margin: 0;
+      padding: clamp(1rem, 5vw, 3rem);
+      color: var(--ink);
+      background: var(--background);
+      font: 1.0625rem/1.5 system-ui, sans-serif;
+    }
+
+    main { inline-size: min(100%, 42rem); }
+
+    ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+      gap: clamp(1rem, 4vw, 1.5rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      display: grid;
+      gap: 0.875rem;
+      padding: 0.875rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      color: inherit;
+      background: var(--card);
+      text-align: center;
+      text-decoration: none;
+    }
+
+    a:hover, a:focus-visible { border-color: var(--accent); }
+    a:hover span, a:focus-visible span { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    img {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      border-radius: 0.125rem;
+    }
+
+    a span { font-weight: 600; overflow-wrap: break-word; }
   </style>
 </head>
 <body>
   <main>
-    <ul>
-      <li><a href="hungarian.pdf" lang="hu" hreflang="hu">Magyar PDF</a></li>
-      <li><a href="english.pdf" hreflang="en">English PDF</a></li>
+    <ul role="list">
+      <li>
+        <a href="read.html?edition=hu" lang="hu" hreflang="hu">
+          <img src="hungarian-cover.webp" width="720" height="1077" alt="">
+          <span>Magyar PDF</span>
+        </a>
+      </li>
+      <li>
+        <a href="read.html?edition=en" hreflang="en">
+          <img src="english-cover.webp" width="720" height="1077" alt="">
+          <span>English PDF</span>
+        </a>
+      </li>
     </ul>
   </main>
 </body>
