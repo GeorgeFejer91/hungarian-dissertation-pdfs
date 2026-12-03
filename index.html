@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dissertation PDFs</title>
+  <title>Dissertation editions</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -37,7 +37,7 @@
       font: 1.0625rem/1.5 system-ui, sans-serif;
     }
 
-    main { inline-size: min(100%, 42rem); }
+    main { inline-size: min(100%, 58rem); }
 
     ul {
       display: grid;
@@ -71,8 +71,15 @@
       border-radius: 0.125rem;
     }
 
-    a span { font-weight: 600; overflow-wrap: break-word; }
+    a span {
+      min-inline-size: 0;
+      font: 600 1em/1.5 Arial, sans-serif;
+      overflow-wrap: break-word;
+    }
+
+    a span[data-label-fit="single-line"] { white-space: nowrap; }
   </style>
+  <script type="module" src="measure-labels.js"></script>
 </head>
 <body>
   <main>
@@ -87,6 +94,12 @@
         <a href="read.html?edition=en" hreflang="en">
           <img src="english-cover.webp" width="720" height="1077" alt="">
           <span>English PDF</span>
+        </a>
+      </li>
+      <li>
+        <a href="english-kindle.epub" download hreflang="en">
+          <img src="english-cover.webp" width="720" height="1077" alt="">
+          <span>Download Kindle EPUB</span>
         </a>
       </li>
     </ul>
