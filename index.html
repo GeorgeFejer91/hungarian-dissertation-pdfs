@@ -28,6 +28,7 @@
 
     body {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       min-block-size: 100svh;
       place-items: center;
       margin: 0;
@@ -39,10 +40,15 @@
 
     main { inline-size: min(100%, 52rem); }
 
-    h1 { margin: 0 0 1.375rem; font-size: clamp(1.625rem, 4vw, 2.125rem); line-height: 1.2; }
+    h1 { margin: 0; font-size: clamp(1.625rem, 4vw, 2.125rem); line-height: 1.2; }
     h2 { margin: 0; font-size: 1.25rem; line-height: 1.25; }
     h3 { margin: 0; font-size: 1.125rem; line-height: 1.25; }
     p { margin: 0.125rem 0 0; }
+
+    .dissertation { margin-block-end: 1.375rem; }
+    .dissertation h1 span { display: block; text-wrap: balance; }
+    .translated-title { margin-block-start: 0.5rem; font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+    .byline { margin-block-start: 0.75rem; }
 
     .languages {
       display: grid;
@@ -96,7 +102,13 @@
 </head>
 <body>
   <main>
-    <h1 data-measure>Fejér Arthur · 1969</h1>
+    <header class="dissertation">
+      <h1>
+        <span lang="hu" data-measure>A szorongás mérése az Achilles-inreflex félrelaxatios idejének registrálása utján</span>
+        <span class="translated-title" lang="en" data-measure>Measuring Anxiety by Recording the Half-Relaxation Time of the Achilles Tendon Reflex</span>
+      </h1>
+      <p class="byline" lang="hu" data-measure>Fejér Arthur · 1969</p>
+    </header>
     <div class="languages">
       <section class="language" lang="hu" aria-labelledby="magyar">
         <header>

@@ -1,4 +1,4 @@
-import { measureLineStats, measureNaturalWidth, prepareWithSegments } from './pretext-0.0.9/layout.js';
+import { measureLineStats, measureNaturalWidth, prepareWithSegments, setLocale } from './pretext-0.0.9/layout.js';
 
 await document.fonts.ready;
 
@@ -9,7 +9,8 @@ function measure(label) {
   const style = getComputedStyle(label);
   const text = label.textContent.trim();
   const font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-  const key = `${font}|${text}`;
+  const locale = label.closest('[lang]')?.lang ?? document.documentElement.lang;
+  const key = `${locale}|${font}|${text}`;
   const width = label.clientWidth - 2;
   if (width <= 0 || !['normal', '0px'].includes(style.letterSpacing) ||
       !['normal', '0px'].includes(style.wordSpacing)) {
@@ -17,6 +18,7 @@ function measure(label) {
     return;
   }
   if (cache.get(label)?.key !== key) {
+    setLocale(locale);
     cache.set(label, { key, prepared: prepareWithSegments(text, font) });
   }
   const { prepared } = cache.get(label);
